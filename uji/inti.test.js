@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { spawn } from 'node:child_process';
-import { Simpan } from '../server/simpan.js'; import { Pelacak } from '../server/pelacak.js'; import { ukur } from './akurasi.js'; import { urai } from '../pengirim/laptop.js';
+import { Simpan } from '../server/simpan.js'; import { Pelacak } from '../server/pelacak.js'; import { ukur, rata } from './akurasi.js'; import { urai } from '../pengirim/laptop.js';
 import { Jejak, kunjungan } from '../public/jejak.js';
 const baca = f => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url))), denah = baca('denah-contoh.json');
 
@@ -9,7 +9,8 @@ for (const [nama, denah] of [['contoh', baca('denah-contoh.json')], ...(fs.exist
   for (const k in r) { assert.ok(denah.titik[k]?.length, k); for (const [x, y] of denah.titik[k]) assert.ok(x > r[k].x && x < r[k].x + r[k].w && y > r[k].y && y < r[k].y + r[k].h, `${k} ${x},${y}`); }
 });
 test('simulasi: akurasi ruangan layak dan perangkat acuan memang membantu', () => {
-  const tanpa = ukur(false, 12, denah), dengan = ukur(true, 12, denah); assert.ok(tanpa.akurasi > .8, String(tanpa.akurasi)); assert.ok(dengan.akurasi > tanpa.akurasi, `${dengan.akurasi} vs ${tanpa.akurasi}`);
+  const hari = [1, 6, 11, 16], [tanpa, dengan] = [false, true].map(a => rata(hari.map(h => ukur(a, 12, denah, h).akurasi)));
+  assert.ok(tanpa > .6, String(tanpa)); assert.ok(dengan > .93, String(dengan)); assert.ok(dengan > tanpa + .05, `${dengan} vs ${tanpa}`);
 });
 test('pelacak: satu tebakan ragu tidak langsung memindahkan orang', () => {
   const p = new Pelacak(denah), ya = { tamu: .95, dapur: .05 }, ragu = { tamu: .45, dapur: .55 }; let t = 0; for (let i = 0; i < 4; i++) p.terima('a', t += 1e4, ya);

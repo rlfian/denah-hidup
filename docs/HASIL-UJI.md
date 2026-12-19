@@ -4,12 +4,16 @@ Semua angka rumah sungguhan diukur pada 19 Desember 2026 di satu rumah, dengan s
 
 ## 1. Simulasi
 
-`npm run akurasi` menjalankan 24 jam di rumah contoh: 6 ruangan, 4 penghuni rekaan, 12.715 tebakan.
+`npm run akurasi` menjalankan 20 hari terpisah di rumah contoh: 6 ruangan, 4 penghuni rekaan. Tiap hari, model dilatih satu jam sebelum tengah malam lalu dipakai 24 jam.
 
-| Kondisi | Tebakan benar |
-|---|---|
-| Tanpa titik acuan | 91,0% |
-| Dengan satu titik acuan | 97,3% |
+| Kondisi | Rata-rata | Terendah | Tertinggi |
+|---|---|---|---|
+| Tanpa titik acuan | 82,1% | 62,8% | 95,4% |
+| Dengan satu titik acuan | 97,4% | 96,1% | 98,0% |
+
+Manfaat utama titik acuan adalah hasil yang stabil. Tanpa titik acuan, akurasi naik turun mengikuti pergeseran daya titik akses.
+
+Awalnya angka tanpa titik acuan ditulis 91% dari satu hari simulasi. Uji otomatis di GitHub memakai zona waktu lain, hasilnya jauh lebih rendah, dan dari situ ketahuan bahwa satu hari tidak cukup. Angka bisa sedikit berbeda di zona waktu selain WIB.
 
 Angka ini menguji apakah programnya bekerja, bukan apakah rumah sungguhan akan seakurat itu.
 
@@ -63,6 +67,7 @@ Ulangi di http://localhost:4310/uji-suara.html.
 
 ## Pelajaran
 
-1. Simulasi yang bagus tidak menjamin hasil nyata. Batasan sistem operasi, dalam hal ini jatah pindai Android, bisa lebih menentukan daripada modelnya.
-2. Menetapkan batas lulus sebelum mengukur mencegah hasil lemah dianggap berhasil.
-3. Percobaan murah selama 5 menit menghemat pembangunan fitur yang tidak akan bekerja.
+1. Satu kali pengukuran bisa kebetulan bagus. Ulangi di kondisi berbeda dan tulis rentangnya.
+2. Simulasi yang bagus tidak menjamin hasil nyata. Batasan sistem operasi, dalam hal ini jatah pindai Android, bisa lebih menentukan daripada modelnya.
+3. Menetapkan batas lulus sebelum mengukur mencegah hasil lemah dianggap berhasil.
+4. Percobaan murah selama 5 menit menghemat pembangunan fitur yang tidak akan bekerja.

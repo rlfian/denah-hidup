@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Denah Hidup</title><link rel="icon" href="/ikon.svg"><link rel="stylesheet" href="/gaya.css">
+</head>
+<body>
+<canvas id="layar" tabindex="0" aria-label="Denah rumah tiga dimensi. Geser untuk memutar, roda tetikus untuk memperbesar."></canvas>
+<header>
+  <h1>Denah Hidup</h1>
+  <div class="mode" role="group" aria-label="Sumber data"><button data-mode="simulasi">Simulasi</button><button data-mode="nyata">Data nyata</button></div>
+  <p id="jam"></p>
+</header>
+<p id="catatan"></p>
+<aside>
+  <nav role="tablist"><button role="tab" data-tab="penghuni">Penghuni</button><button role="tab" data-tab="log">Log</button><button role="tab" data-tab="perangkat">Perangkat</button></nav>
+  <section id="isi" role="tabpanel"></section>
+</aside>
+<footer>
+  <div class="kendali">
+    <button id="putar">Putar</button><button id="langsung">Langsung</button>
+    <label>Kecepatan <select id="laju" aria-label="Kecepatan putar"><option value="1">1×</option><option value="10">10×</option><option value="60" selected>60×</option><option value="300">300×</option></select></label>
+    <label>Hari <select id="hari" aria-label="Hari rekaman"></select></label>
+    <output id="waktu"></output>
+  </div>
+  <canvas id="garis" tabindex="0" role="slider" aria-label="Waktu rekaman"></canvas>
+</footer>
+<dialog id="dialog"></dialog>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "denah-hidup",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Denah rumah 3D yang menampilkan perkiraan ruangan penghuni dari sinyal Wi-Fi HP, tanpa kamera dan tanpa pustaka luar",
+  "author": "Rio Alfian",
+  "license": "MIT",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --no-warnings server/index.js",
+    "lan": "node --no-warnings server/index.js --lan",
+    "laptop": "node pengirim/laptop.js",
+    "test": "node --no-warnings --test uji/*.test.js",
+    "akurasi": "node --no-warnings uji/akurasi.js"
+  }
+}

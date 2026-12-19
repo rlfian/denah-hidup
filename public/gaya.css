@@ -1,0 +1,45 @@
+:root{color-scheme:dark;--hitam:#04060a;--panel:#0a0e16;--garis:#1d2636;--teks:#dfe6f3;--redup:#93a0b8;--hijau:#8fd694;--kuning:#e0d56b;--kanan:340px;--bawah:196px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--hitam);color:var(--teks);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+h1,h2,p{margin:0}
+button,select,input{font:inherit;color:inherit;background:#111827;border:1px solid var(--garis);border-radius:6px;min-height:36px;padding:0 12px}
+button{cursor:pointer}button:hover{border-color:#41527a}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--kuning);outline-offset:2px}
+.utama,button[aria-pressed=true]{background:var(--hijau);border-color:var(--hijau);color:#07120a;font-weight:600}
+#layar{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#layar:active{cursor:grabbing}
+header{position:fixed;left:24px;top:18px;right:calc(var(--kanan) + 20px);display:flex;align-items:center;gap:18px;flex-wrap:wrap;pointer-events:none}header button{pointer-events:auto}
+h1{font-size:22px;font-weight:600}
+.mode{display:flex}.mode button:first-child{border-radius:6px 0 0 6px}.mode button:last-child{border-radius:0 6px 6px 0;border-left:0}
+#jam{color:var(--redup);font-variant-numeric:tabular-nums}
+#catatan{position:fixed;left:24px;top:70px;max-width:min(430px,calc(100% - var(--kanan) - 48px));color:var(--redup);font-size:13.5px;pointer-events:none}
+aside{position:fixed;right:0;top:0;bottom:var(--bawah);width:var(--kanan);background:var(--panel);border-left:1px solid var(--garis);display:flex;flex-direction:column}
+nav{display:flex;border-bottom:1px solid var(--garis)}
+nav button{flex:1;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;min-height:46px;color:var(--redup);padding:0 4px}
+nav [aria-selected=true]{color:var(--teks);border-color:var(--hijau)}
+#isi{overflow:auto;padding:16px;flex:1}
+.orang{display:grid;grid-template-columns:12px 1fr auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--garis);align-items:center}
+.orang i,.baris i{width:10px;height:10px;border-radius:50%}.orang b{font-weight:600}
+.orang small,.redup{color:var(--redup);font-size:13.5px}.orang small{grid-column:2/4}
+.orang .kanan{text-align:right;font-variant-numeric:tabular-nums}
+.ukur{grid-column:2/4;height:3px;background:#182033;margin-top:5px}.ukur span{display:block;height:100%}
+.baris{display:grid;grid-template-columns:44px 10px 1fr;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-radius:4px;padding:6px 4px;min-height:0;font-size:14px}
+.baris:hover{background:#111827}.baris time{color:var(--redup);font-variant-numeric:tabular-nums}
+h2{font-size:15px;font-weight:600;margin:20px 0 8px}h2:first-child{margin-top:0}
+.alat{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.alat button,.alat select{font-size:13.5px;min-height:32px;padding:0 10px}
+code{font:13px Consolas,monospace;color:var(--kuning);overflow-wrap:anywhere}
+footer{position:fixed;left:0;right:0;bottom:0;height:var(--bawah);background:var(--panel);border-top:1px solid var(--garis);padding:12px 24px;display:flex;flex-direction:column;gap:10px}
+.kendali{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.kendali label{color:var(--redup)}
+#waktu{margin-left:auto;font-size:18px;font-variant-numeric:tabular-nums}
+#garis{flex:1;min-height:0;width:100%;cursor:pointer;touch-action:none}
+dialog{background:var(--panel);color:var(--teks);border:1px solid #33415f;border-radius:10px;max-width:420px;width:calc(100% - 32px);padding:22px}
+dialog::backdrop{background:#000a}dialog label{display:block;margin:12px 0}dialog input[type=text]{width:100%;margin-top:4px}dialog input[type=checkbox]{min-height:0;margin-right:8px}
+.kode{font:600 38px Consolas,monospace;letter-spacing:.12em;color:var(--kuning);margin:10px 0}.galat{color:#ff9d8a}
+@media(max-width:820px){
+  :root{--kanan:0px;--bawah:210px}
+  header{left:14px;top:10px;right:14px;gap:8px 12px}h1{font-size:18px}#jam{display:none}
+  #catatan{left:14px;top:58px;max-width:calc(100% - 28px);font-size:12.5px}
+  aside{top:auto;left:0;width:auto;height:32vh;border-top:1px solid var(--garis);border-left:0}
+  footer{padding:8px 14px}.kendali{gap:8px}.kendali label{font-size:0}.kendali select{font-size:14px}#waktu{font-size:15px}
+}
+
+#catatan.penting { color: #ffe08a; }

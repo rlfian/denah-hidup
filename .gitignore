@@ -1,0 +1,7 @@
+data/
+android/hasil/
+*.keystore
+node_modules/
+.env
+# tata letak rumah asli
+denah.json

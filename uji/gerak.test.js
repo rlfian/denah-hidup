@@ -1,0 +1,4 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { jendela, nilai } from './gerak.js'; import { acak } from '../server/ml.js';
+const buat = (goyang, benih) => { const r = acak(benih), n = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(6.2832 * r()), fase = [], data = []; for (let i = 0; i < 6; i++) { const jalan = i % 2 === 1; fase.push({ jalan, putaran: i >> 1, mulai: i * 4e4, akhir: (i + 1) * 4e4 }); for (let t = i * 4e4; t < (i + 1) * 4e4; t += 330) data.push([t, Math.round(-60 + n() * (jalan ? goyang : 1))]); } return nilai(jendela(data, fase)); };
+test('uji gerak: gerakan kuat dinyatakan jelas', () => assert.equal(buat(3.5, 1).putusan, 'jelas'));
+test('uji gerak: tanpa beda tidak dinyatakan jelas', () => { for (let b = 1; b <= 40; b++) assert.notEqual(buat(1, b).putusan, 'jelas', 'benih ' + b); });

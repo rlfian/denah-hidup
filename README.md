@@ -52,8 +52,8 @@ Tiap ruangan direkam 90 detik untuk melatih model. Setelah itu, tebakan model di
 
 | Pengujian | Hasil |
 |---|---|
-| Simulasi 24 jam, 6 ruangan, tanpa titik acuan | 91,0% |
-| Simulasi yang sama, satu HP diam sebagai titik acuan | 97,3% |
+| Simulasi 20 hari, 6 ruangan, tanpa titik acuan | rata-rata 82,1% (62,8–95,4%) |
+| Simulasi yang sama, satu HP diam sebagai titik acuan | rata-rata 97,4% (96,1–98,0%) |
 | **Rumah sungguhan**, 5 ruangan, uji silang 269 sampel | **64%** (asal tebak 20%) |
 | Mendeteksi orang tanpa HP dari RSSI laptop | Gagal: 52% (asal tebak 50%) |
 | Mendeteksi orang tanpa HP dengan sonar laptop | Lemah: 62% (asal tebak 50%) |
